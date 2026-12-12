@@ -1,9 +1,10 @@
 import os
+
+import google.generativeai as genai
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from dotenv import load_dotenv
-import google.generativeai as genai
 
 load_dotenv()
 
@@ -68,8 +69,8 @@ async def chat(req: ChatRequest):
             # 최적화된 프롬프트 추출 (간단한 파싱)
             if "최적화된 프롬프트:" in ai_response:
                 optimized_prompt = ai_response.split("최적화된 프롬프트:")[-1].strip()
-        except Exception as e:
-            ai_response = f"Gemini API 연동 중 오류가 발생했습니다: {str(e)}"
+        except Exception as e:  # noqa: BLE001
+            ai_response = f"Gemini API 연동 중 오류가 발생했습니다: {e!s}"
     else:
         ai_response = "GEMINI_API_KEY가 설정되지 않았습니다. .env 파일에 API 키를 입력해 주세요. 키가 없어도 챗 UI는 테스트할 수 있습니다."
 
