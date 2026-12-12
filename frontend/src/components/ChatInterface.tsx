@@ -166,4 +166,4 @@ export default function ChatInterface() {
       </form>
     </div>
   );
-}
+}# PR 3: Runway 웹 링크 제공
