@@ -166,4 +166,4 @@ export default function ChatInterface() {
       </form>
     </div>
   );
-}
+}# PR 1: 챗봇 UI 프로토타입
